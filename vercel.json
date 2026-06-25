@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "routes": [
+    { "src": "/", "dest": "/view3d-landing.html" },
+    { "src": "/dashboard", "dest": "/dashboard.html" },
+    { "src": "/signin", "dest": "/signin.html" },
+    { "src": "/signup", "dest": "/signup.html" }
+  ]
+}
