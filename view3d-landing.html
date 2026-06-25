@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View3D — Interactive 3D for E-commerce</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-mid: #7F77DD;
+    --purple-dark: #3C3489;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --bg: #0E0C1A;
+    --bg2: #14112A;
+    --bg3: #1C1836;
+    --surface: #1E1B38;
+    --surface2: #252142;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #F0EEF9;
+    --text2: #9B96C4;
+    --text3: #5F5A8A;
+    --accent: #7F77DD;
+    --green: #1D9E75;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --r-md: 8px;
+    --r-lg: 14px;
+    --r-xl: 20px;
+    --nav-bg: rgba(14,12,26,0.82);
+    --hero-glow1: rgba(83,74,183,0.18);
+    --hero-glow2c: rgba(29,158,117,0.10);
+  }
+
+  html.light {
+    --bg: #F5F4FC;
+    --bg2: #ECEAF8;
+    --bg3: #E2E0F4;
+    --surface: #FFFFFF;
+    --surface2: #F0EEF9;
+    --border: rgba(83,74,183,0.10);
+    --border2: rgba(83,74,183,0.18);
+    --text: #1A1730;
+    --text2: #4E4A72;
+    --text3: #9B96C4;
+    --accent: #534AB7;
+    --nav-bg: rgba(245,244,252,0.88);
+    --hero-glow1: rgba(83,74,183,0.12);
+    --hero-glow2c: rgba(29,158,117,0.08);
+  }
+
+  *, *::before, *::after { transition: background-color .35s ease, border-color .35s ease, color .2s ease; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 9px;
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 600; color: var(--text);
+    text-decoration: none; letter-spacing: -0.3px;
+  }
+  .logo-icon {
+    width: 30px; height: 30px;
+    background: var(--purple);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 17px; height: 17px; fill: #fff; }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; color: var(--text2); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .btn-ghost {
+    background: transparent; border: 1px solid var(--border2);
+    color: var(--text2); border-radius: var(--r-md);
+    padding: 8px 18px; font-size: 14px; cursor: pointer;
+    font-family: var(--font-body); transition: all .2s;
+  }
+  .btn-ghost:hover { background: var(--surface); color: var(--text); }
+  .btn-primary {
+    background: var(--purple); border: none; color: #fff;
+    border-radius: var(--r-md); padding: 9px 20px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    font-family: var(--font-body); transition: background .2s;
+  }
+  .btn-primary:hover { background: var(--purple-dark); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 48px;
+    min-height: calc(100vh - 64px);
+    padding: 80px 48px 60px;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--hero-glow1) 0%, transparent 70%);
+    pointer-events: none;
+    top: -100px; right: -100px;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--hero-glow2c) 0%, transparent 70%);
+    pointer-events: none;
+    bottom: 0; left: 100px;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(83,74,183,0.12);
+    border: 1px solid rgba(127,119,221,0.25);
+    color: var(--accent); font-size: 12px; font-weight: 500;
+    padding: 5px 13px; border-radius: 999px;
+    margin-bottom: 24px; letter-spacing: .02em;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 54px; font-weight: 700; line-height: 1.1;
+    letter-spacing: -1.5px; color: var(--text);
+    margin-bottom: 22px;
+  }
+  h1 .accent { color: var(--accent); }
+  h1 .line2 { display: block; color: var(--text2); font-weight: 400; font-size: 48px; }
+  .hero-sub {
+    font-size: 17px; color: var(--text2); line-height: 1.7;
+    max-width: 480px; margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-cta {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: var(--purple); color: #fff;
+    border: none; border-radius: var(--r-lg);
+    padding: 14px 28px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-body);
+    transition: background .2s; position: relative; overflow: hidden;
+  }
+  .btn-cta::after {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: rgba(255,255,255,0.12);
+    transform: skewX(-20deg); transition: left .5s;
+  }
+  .btn-cta:hover { background: var(--purple-dark); }
+  .btn-cta:hover::after { left: 160%; }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: transparent; color: var(--text2);
+    border: 1px solid var(--border2); border-radius: var(--r-lg);
+    padding: 14px 28px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-body);
+    transition: all .2s;
+  }
+  .btn-outline:hover { background: var(--surface); color: var(--text); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-val {
+    font-family: var(--font-display);
+    font-size: 26px; font-weight: 700; color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .stat-label { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  /* ─── HERO 3D VIEWER ─── */
+  .hero-right { position: relative; z-index: 1; }
+  .viewer-frame {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    position: relative;
+  }
+  .viewer-topbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .vdot { width: 8px; height: 8px; border-radius: 50%; }
+  .vdot-r { background: #E24B4A; } .vdot-y { background: #EF9F27; } .vdot-g { background: #639922; }
+  .viewer-label {
+    margin-left: 8px; font-size: 12px; color: var(--text3);
+    font-family: var(--font-body);
+  }
+  .viewer-canvas-wrap {
+    position: relative; height: 340px; cursor: grab; background: var(--bg2);
+  }
+  .viewer-canvas-wrap:active { cursor: grabbing; }
+  canvas#heroCanvas { width: 100%; height: 100%; display: block; }
+  .viewer-drag-hint {
+    position: absolute; bottom: 14px; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(30,27,56,0.85);
+    border: 1px solid var(--border2);
+    border-radius: 999px;
+    padding: 5px 13px; font-size: 11px; color: var(--text3);
+    display: flex; align-items: center; gap: 6px;
+    pointer-events: none; backdrop-filter: blur(6px);
+  }
+  .viewer-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; background: var(--surface2);
+    border-top: 1px solid var(--border);
+  }
+  .viewer-controls { display: flex; gap: 6px; }
+  .vctrl {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text2); border-radius: var(--r-md);
+    padding: 5px 12px; font-size: 11px; cursor: pointer;
+    transition: all .2s;
+  }
+  .vctrl:hover { background: var(--bg3); color: var(--text); }
+  .vctrl.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .viewer-ar-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(29,158,117,0.15); border: 1px solid rgba(29,158,117,0.3);
+    color: #5DCAA5; border-radius: var(--r-md);
+    padding: 5px 12px; font-size: 11px; cursor: pointer;
+    transition: all .2s;
+  }
+  .viewer-ar-btn:hover { background: rgba(29,158,117,0.25); }
+
+  /* ─── LOGOS BAR ─── */
+  .logos-bar {
+    padding: 28px 48px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 40px;
+    flex-wrap: wrap;
+  }
+  .logos-label { font-size: 12px; color: var(--text3); white-space: nowrap; }
+  .logos-list { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; flex: 1; }
+  .logo-item {
+    font-family: var(--font-display); font-size: 15px;
+    font-weight: 600; color: var(--text3); letter-spacing: -0.3px;
+    transition: color .2s;
+  }
+  .logo-item:hover { color: var(--text2); }
+
+  /* ─── SECTIONS ─── */
+  section { position: relative; }
+  .section-inner { max-width: 1100px; margin: 0 auto; padding: 96px 48px; }
+  .eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: .1em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 38px; font-weight: 700;
+    letter-spacing: -1px; line-height: 1.15;
+    color: var(--text); margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--text2); max-width: 520px; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 56px; }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section { background: var(--bg2); }
+  .demo-stepper {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .demo-step {
+    display: grid; grid-template-columns: 280px 1fr;
+    gap: 48px; align-items: start;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .demo-step:last-child { border-bottom: none; }
+  .step-meta { padding-top: 4px; }
+  .step-num-big {
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; color: var(--purple-mid);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .step-title-big {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--text); line-height: 1.25;
+    margin-bottom: 12px; letter-spacing: -0.4px;
+  }
+  .step-desc-big { font-size: 14px; color: var(--text2); line-height: 1.7; }
+  .step-anim-box {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    min-height: 220px;
+  }
+  .anim-topbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .anim-title { font-size: 11px; color: var(--text3); margin-left: 6px; }
+
+  /* STEP 1 — upload */
+  .upload-anim { padding: 24px; }
+  .drop-zone {
+    border: 1.5px dashed rgba(127,119,221,0.35);
+    border-radius: var(--r-lg);
+    padding: 32px 24px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 12px;
+    transition: all .3s; cursor: pointer;
+  }
+  .drop-zone.active {
+    border-color: var(--accent);
+    background: rgba(127,119,221,0.06);
+  }
+  .drop-icon {
+    width: 48px; height: 48px;
+    background: rgba(83,74,183,0.15);
+    border-radius: var(--r-lg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; transition: transform .3s;
+  }
+  .drop-zone.active .drop-icon { transform: translateY(-6px); }
+  .drop-text { font-size: 14px; color: var(--text2); text-align: center; }
+  .drop-text strong { color: var(--accent); }
+  .drop-formats { font-size: 11px; color: var(--text3); }
+  .file-row {
+    display: none; align-items: center; gap: 12px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 12px 16px; margin-top: 12px;
+  }
+  .file-icon {
+    width: 38px; height: 38px; border-radius: var(--r-md);
+    background: rgba(83,74,183,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .file-details { flex: 1; }
+  .file-n { font-size: 13px; font-weight: 500; color: var(--text); }
+  .file-s { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .prog-track {
+    height: 3px; background: var(--bg3);
+    border-radius: 2px; margin-top: 6px; overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; width: 0; background: var(--accent);
+    border-radius: 2px; transition: width .04s linear;
+  }
+
+  /* STEP 2 — build */
+  .build-anim { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .canvas3d-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--bg2);
+    height: 180px; position: relative; overflow: hidden;
+  }
+  canvas.c3d { width: 100%; height: 100%; position: absolute; top:0;left:0; opacity:0; transition: opacity .8s; }
+  canvas.c3d.show { opacity: 1; }
+  .build-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px; color: var(--text3); font-size: 13px;
+    transition: opacity .4s;
+  }
+  .build-placeholder.hide { opacity: 0; pointer-events: none; }
+  .processing-steps { display: flex; flex-direction: column; gap: 8px; }
+  .ps {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--text3); transition: color .3s;
+  }
+  .ps.done { color: var(--teal); }
+  .ps.active { color: var(--text); }
+  .ps-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border2); flex-shrink: 0; transition: background .3s;
+  }
+  .ps.done .ps-dot { background: var(--teal); }
+  .ps.active .ps-dot { background: var(--accent); }
+  .ps-check { display: none; font-size: 12px; margin-left: auto; }
+  .ps.done .ps-check { display: block; color: var(--teal); }
+  .drag-label {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; color: var(--text3);
+    background: rgba(14,12,26,0.8);
+    padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--border);
+    white-space: nowrap; opacity: 0; transition: opacity .5s;
+  }
+  .drag-label.show { opacity: 1; }
+
+  /* STEP 3 — code */
+  .code-anim { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .code-display {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 16px 18px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px; line-height: 1.8;
+    color: var(--text3); opacity: .35; transition: opacity .5s;
+    overflow: hidden;
+  }
+  .kw { color: #AFA9EC; } .at { color: #5DCAA5; } .vl { color: #F09595; }
+  .copy-row { display: flex; align-items: center; gap: 10px; }
+  .copy-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--purple); border: none; color: #fff;
+    border-radius: var(--r-md); padding: 10px 20px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    font-family: var(--font-body); transition: background .2s;
+  }
+  .copy-cta:hover { background: var(--purple-dark); }
+  .copy-cta.copied { background: #0F6E56; }
+  .copy-hint { font-size: 12px; color: var(--text3); }
+
+  /* STEP 4 — live */
+  .live-anim { padding: 0; }
+  .mini-browser { overflow: hidden; }
+  .mini-bar {
+    background: var(--surface2); padding: 9px 14px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mini-dots { display: flex; gap: 5px; }
+  .mini-url {
+    flex: 1; background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 10px;
+    font-family: monospace; font-size: 10px; color: var(--text3);
+  }
+  .mini-page {
+    display: grid; grid-template-columns: 1fr 160px;
+    gap: 16px; padding: 16px;
+    opacity: 0; transition: opacity .5s;
+  }
+  .mini-page.live { opacity: 1; }
+  .mini-info { display: flex; flex-direction: column; gap: 8px; }
+  .mini-ptitle { font-size: 14px; font-weight: 600; color: var(--text); }
+  .mini-price { font-size: 18px; font-weight: 700; color: var(--accent); font-family: var(--font-display); }
+  .mini-pdesc { font-size: 11px; color: var(--text2); line-height: 1.6; }
+  .mini-cart {
+    background: var(--purple); border: none; color: #fff;
+    border-radius: var(--r-md); padding: 9px; font-size: 12px;
+    cursor: pointer; font-family: var(--font-body); width: 100%;
+  }
+  .mini-viewer {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    position: relative; overflow: hidden;
+    height: 160px;
+  }
+  canvas.c3d-mini { width: 100%; height: 100%; position: absolute; top:0;left:0; }
+  .embed-tag {
+    position: absolute; bottom: 5px; right: 5px;
+    background: rgba(14,12,26,0.8); border: 1px solid var(--border);
+    border-radius: 5px; padding: 2px 7px;
+    font-size: 9px; color: var(--text3);
+  }
+
+  /* ─── FEATURES ─── */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .feat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 28px;
+    transition: border-color .2s;
+  }
+  .feat-card:hover { border-color: var(--border2); }
+  .feat-icon {
+    width: 44px; height: 44px;
+    background: rgba(83,74,183,0.15);
+    border-radius: var(--r-lg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 18px;
+  }
+  .feat-title {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 600;
+    color: var(--text); margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .feat-desc { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  /* ─── METRICS ─── */
+  .metrics-section { background: var(--bg2); }
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .metric-val {
+    font-family: var(--font-display);
+    font-size: 40px; font-weight: 700;
+    color: var(--accent); letter-spacing: -1.5px; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-label { font-size: 13px; color: var(--text2); }
+
+  /* ─── PRICING ─── */
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 32px 28px;
+    display: flex; flex-direction: column; gap: 0;
+    transition: border-color .2s;
+  }
+  .price-card:hover { border-color: var(--border2); }
+  .price-card.featured {
+    border: 2px solid var(--purple);
+    background: rgba(83,74,183,0.08);
+    position: relative;
+  }
+  .popular-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--purple); color: #fff;
+    font-size: 11px; font-weight: 600;
+    padding: 4px 14px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .plan-name {
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 600; color: var(--text2);
+    text-transform: uppercase; letter-spacing: .08em;
+    margin-bottom: 16px;
+  }
+  .plan-price {
+    font-family: var(--font-display);
+    font-size: 42px; font-weight: 700; color: var(--text);
+    letter-spacing: -1.5px; line-height: 1; margin-bottom: 4px;
+  }
+  .plan-price span { font-size: 18px; color: var(--text3); font-weight: 400; }
+  .plan-period { font-size: 13px; color: var(--text3); margin-bottom: 24px; }
+  .plan-features {
+    list-style: none; display: flex; flex-direction: column;
+    gap: 11px; margin-bottom: 28px; flex: 1;
+  }
+  .plan-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--text2);
+  }
+  .check { color: var(--teal); font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+  .plan-btn {
+    display: block; text-align: center;
+    border-radius: var(--r-md); padding: 12px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    font-family: var(--font-body); transition: all .2s; border: none;
+  }
+  .plan-btn-outline {
+    background: transparent; border: 1px solid var(--border2); color: var(--text2);
+  }
+  .plan-btn-outline:hover { background: var(--surface2); color: var(--text); }
+  .plan-btn-fill {
+    background: var(--purple); color: #fff;
+  }
+  .plan-btn-fill:hover { background: var(--purple-dark); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .testi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 28px;
+  }
+  .testi-stars { color: #EF9F27; font-size: 13px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-quote { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .testi-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .testi-role { font-size: 11px; color: var(--text3); }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section { background: var(--bg2); text-align: center; }
+  .cta-section h2 { font-size: 44px; }
+  .cta-section .section-sub { margin: 0 auto; max-width: 480px; text-align: center; }
+  .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: gap;
+    background: var(--bg);
+  }
+  .footer-logo {
+    display: flex; align-items: center; gap: 9px;
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 600; color: var(--text2);
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: var(--text3); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--text2); }
+  .footer-copy { font-size: 12px; color: var(--text3); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ─── RUN DEMO BTN ─── */
+  .run-demo-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--purple); border: none; color: #fff;
+    border-radius: var(--r-lg); padding: 13px 28px;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    font-family: var(--font-body); margin-bottom: 56px;
+    transition: background .2s;
+  }
+  .run-demo-btn:hover { background: var(--purple-dark); }
+  .run-demo-btn:disabled { background: var(--purple-mid); opacity: .6; cursor: default; }
+
+  /* ─── THEME TOGGLE ─── */
+  .theme-toggle {
+    display: flex; align-items: center;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 999px;
+    padding: 3px;
+    cursor: pointer;
+    gap: 0;
+    flex-shrink: 0;
+  }
+  .theme-toggle-opt {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 26px;
+    border-radius: 999px;
+    font-size: 14px;
+    transition: background .25s, transform .2s;
+    position: relative;
+  }
+  .theme-toggle-opt.active {
+    background: var(--surface);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  }
+  .theme-toggle-opt:hover:not(.active) { transform: scale(1.1); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 48px 20px; min-height: auto; }
+    .section-inner { padding: 60px 20px; }
+    .demo-step { grid-template-columns: 1fr; gap: 24px; }
+    .features-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2,1fr); }
+    h1 { font-size: 38px; }
+    h1 .line2 { font-size: 34px; }
+    h2 { font-size: 28px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    View3D
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Customers</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="theme-toggle" id="themeToggle" title="Switch theme">
+      <div class="theme-toggle-opt" id="optDark" onclick="setTheme('dark')">🌙</div>
+      <div class="theme-toggle-opt active" id="optLight" onclick="setTheme('light')">☀️</div>
+    </div>
+    <button class="btn-ghost" onclick="window.location.href='signin.html'">Sign in</button>
+    <button class="btn-primary" onclick="window.location.href='signup.html'">Start for free</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-left">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      AR support now live — no app required
+    </div>
+    <h1>
+      Give customers a
+      <span class="accent">real&#8209;life 3D</span>
+      <span class="line2">product experience</span>
+    </h1>
+    <p class="hero-sub">
+      Upload product photos, get an interactive 3D viewer in 60 seconds.
+      Embed it on any store with one line of code — and watch conversions climb.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-cta">▶ &nbsp;Try demo — it's free</button>
+      <button class="btn-outline">See how it works →</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">2,400+</div>
+        <div class="stat-label">stores using View3D</div>
+      </div>
+      <div>
+        <div class="stat-val">+34%</div>
+        <div class="stat-label">avg conversion lift</div>
+      </div>
+      <div>
+        <div class="stat-val">60s</div>
+        <div class="stat-label">to your first model</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="viewer-frame">
+      <div class="viewer-topbar">
+        <span class="vdot vdot-r"></span>
+        <span class="vdot vdot-y"></span>
+        <span class="vdot vdot-g"></span>
+        <span class="viewer-label">Apple Watch Nike Series — interactive 3D viewer</span>
+      </div>
+      <div class="viewer-canvas-wrap" id="heroWrap">
+        <canvas id="heroCanvas" style="display: none;"></canvas>
+        <div class="sketchfab-embed-wrapper" style="width: 100%; height: 100%;"> <iframe title="Apple Watch Nike Series" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/c48a65e6285943bdb6fd257c94ccf7de/embed" style="width: 100%; height: 100%;"> </iframe> <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A; display: none;"> <a href="https://sketchfab.com/3d-models/apple-watch-nike-series-c48a65e6285943bdb6fd257c94ccf7de?utm_medium=embed&utm_campaign=share-popup&utm_content=c48a65e6285943bdb6fd257c94ccf7de" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> Apple Watch Nike Series </a> by <a href="https://sketchfab.com/outlier_spa?utm_medium=embed&utm_campaign=share-popup&utm_content=c48a65e6285943bdb6fd257c94ccf7de" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> Outlier Spa </a> on <a href="https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=c48a65e6285943bdb6fd257c94ccf7de" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a></p></div>
+      </div>
+      <div class="viewer-footer">
+        <div class="viewer-controls">
+          <button class="vctrl active">3D</button>
+          <button class="vctrl">360°</button>
+          <button class="vctrl">Zoom</button>
+        </div>
+        <button class="viewer-ar-btn">◈ &nbsp;View in AR</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAR -->
+<div class="logos-bar">
+  <span class="logos-label">Trusted by stores on</span>
+  <div class="logos-list">
+    <span class="logo-item">Shopify</span>
+    <span class="logo-item">WooCommerce</span>
+    <span class="logo-item">BigCommerce</span>
+    <span class="logo-item">Wix</span>
+    <span class="logo-item">Squarespace</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how-section">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>From photos to live 3D<br>in four steps</h2>
+      <p class="section-sub">No 3D expertise needed. No Blender. No developers. Just upload — we handle everything else.</p>
+    </div>
+
+    <div style="margin-bottom:40px" class="reveal">
+      <button class="run-demo-btn" id="runBtn" onclick="runFullDemo()">
+        ▶ &nbsp;Play full demo
+      </button>
+    </div>
+
+    <div class="demo-stepper">
+
+      <!-- STEP 1 -->
+      <div class="demo-step reveal">
+        <div class="step-meta">
+          <div class="step-num-big">Step 01</div>
+          <div class="step-title-big">Upload product images or video</div>
+          <div class="step-desc-big">Drop your existing product photos or a short video clip. We accept JPG, PNG, MP4, and .glb files. No special equipment needed — even phone photos work.</div>
+        </div>
+        <div class="step-anim-box">
+          <div class="anim-topbar">
+            <span class="vdot vdot-r"></span><span class="vdot vdot-y"></span><span class="vdot vdot-g"></span>
+            <span class="anim-title">Upload your file</span>
+          </div>
+          <div class="upload-anim">
+            <div class="drop-zone" id="dropZone">
+              <div class="drop-icon">☁</div>
+              <div class="drop-text">Drop here or <strong>browse files</strong></div>
+              <div class="drop-formats">JPG · PNG · MP4 · GLB · OBJ</div>
+            </div>
+            <div class="file-row" id="fileRow">
+              <div class="file-icon">📷</div>
+              <div class="file-details">
+                <div class="file-n">headphone_product.png</div>
+                <div class="file-s" id="fileS">2.4 MB · Uploading…</div>
+                <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="demo-step reveal">
+        <div class="step-meta">
+          <div class="step-num-big">Step 02</div>
+          <div class="step-title-big">AI builds your 3D model</div>
+          <div class="step-desc-big">Our engine analyzes every pixel, reconstructs geometry, and applies your product's real textures. The result is a drag-and-rotate 3D viewer — typically ready in under 60 seconds.</div>
+        </div>
+        <div class="step-anim-box">
+          <div class="anim-topbar">
+            <span class="vdot vdot-r"></span><span class="vdot vdot-y"></span><span class="vdot vdot-g"></span>
+            <span class="anim-title">Building your model…</span>
+          </div>
+          <div class="build-anim">
+            <div class="canvas3d-wrap" id="buildWrap">
+              <canvas class="c3d" id="buildCanvas"></canvas>
+              <div class="build-placeholder" id="buildPH">
+                <span style="font-size:24px;opacity:.3">⬡</span>
+                <span>Waiting for upload…</span>
+              </div>
+              <div class="drag-label" id="dragLabel">drag to rotate</div>
+            </div>
+            <div class="processing-steps">
+              <div class="ps" id="ps0"><span class="ps-dot"></span>Analyzing images<span class="ps-check">✓</span></div>
+              <div class="ps" id="ps1"><span class="ps-dot"></span>Building point cloud<span class="ps-check">✓</span></div>
+              <div class="ps" id="ps2"><span class="ps-dot"></span>Generating mesh<span class="ps-check">✓</span></div>
+              <div class="ps" id="ps3"><span class="ps-dot"></span>Applying textures<span class="ps-check">✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="demo-step reveal">
+        <div class="step-meta">
+          <div class="step-num-big">Step 03</div>
+          <div class="step-title-big">Copy your embed code</div>
+          <div class="step-desc-big">One click generates a lightweight snippet. Paste it into Shopify's theme editor, a WordPress block, or raw HTML — it works everywhere without any extra setup.</div>
+        </div>
+        <div class="step-anim-box">
+          <div class="anim-topbar">
+            <span class="vdot vdot-r"></span><span class="vdot vdot-y"></span><span class="vdot vdot-g"></span>
+            <span class="anim-title">Your embed snippet</span>
+          </div>
+          <div class="code-anim">
+            <div class="code-display" id="codeDisplay">&lt;<span class="kw">script</span> <span class="at">src</span>=<span class="vl">"https://cdn.view3d.io/embed.js"</span>&gt;&lt;/<span class="kw">script</span>&gt;
+&lt;<span class="kw">div</span>
+  <span class="at">id</span>=<span class="vl">"view3d-widget"</span>
+  <span class="at">data-model</span>=<span class="vl">"mdl_a8f2k9p1"</span>
+  <span class="at">data-autorotate</span>=<span class="vl">"true"</span>
+  <span class="at">data-ar</span>=<span class="vl">"true"</span>
+  <span class="at">data-theme</span>=<span class="vl">"dark"</span>&gt;
+&lt;/<span class="kw">div</span>&gt;</div>
+            <div class="copy-row">
+              <button class="copy-cta" id="copyBtn" onclick="doCopy()">⎘ &nbsp;Copy code</button>
+              <span class="copy-hint" id="copyHint">One snippet, any platform</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="demo-step reveal">
+        <div class="step-meta">
+          <div class="step-num-big">Step 04</div>
+          <div class="step-title-big">Paste on your site — live instantly</div>
+          <div class="step-desc-big">Your customers can spin, zoom, and explore in full 3D right on the product page. No plugin to install. No app to download. Works on every device.</div>
+        </div>
+        <div class="step-anim-box">
+          <div class="anim-topbar">
+            <span class="vdot vdot-r"></span><span class="vdot vdot-y"></span><span class="vdot vdot-g"></span>
+            <span class="anim-title">myshop.com/products/headphone-pro</span>
+          </div>
+          <div class="live-anim">
+            <div class="mini-browser">
+              <div class="mini-bar">
+                <div class="mini-dots">
+                  <div class="vdot vdot-r"></div>
+                  <div class="vdot vdot-y"></div>
+                  <div class="vdot vdot-g"></div>
+                </div>
+                <div class="mini-url">myshop.com/products/headphone-pro-x1</div>
+              </div>
+              <div class="mini-page" id="miniPage">
+                <div class="mini-info">
+                  <div class="mini-ptitle">Headphone Pro X1</div>
+                  <div class="mini-price">$129.00</div>
+                  <div class="mini-pdesc">Premium wireless headphones. ANC. 40hr battery. Studio-quality sound.</div>
+                  <button class="mini-cart">Add to cart</button>
+                </div>
+                <div class="mini-viewer" id="miniViewerWrap">
+                  <canvas class="c3d-mini" id="miniCanvas"></canvas>
+                  <div class="embed-tag">view3d.io</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">Features</p>
+      <h2>Everything you need,<br>nothing you don't</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">🔄</div>
+        <div class="feat-title">Drag-to-rotate viewer</div>
+        <div class="feat-desc">Customers explore your product from every angle — no plugin, no app download, zero friction.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">📱</div>
+        <div class="feat-title">AR on any device</div>
+        <div class="feat-desc">Tap to place the product in the customer's room via AR — on iPhone or Android, no special setup.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">One-line embed</div>
+        <div class="feat-desc">A single &lt;div&gt; tag is all it takes. Works with Shopify, WordPress, Wix, or any custom HTML page.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🎨</div>
+        <div class="feat-title">Auto texture from photos</div>
+        <div class="feat-desc">Upload existing product photos. Our AI extracts colors and surface detail automatically — no 3D artist needed.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Engagement analytics</div>
+        <div class="feat-desc">See how long customers interact with each model, which angles they explore, and how it correlates with sales.</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🌐</div>
+        <div class="feat-title">Global CDN delivery</div>
+        <div class="feat-desc">Models load in under 800ms anywhere in the world. Optimized streaming means no wait, no bounce.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics-section">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center">
+      <p class="eyebrow">By the numbers</p>
+      <h2>3D viewers move products</h2>
+      <p class="section-sub" style="margin:0 auto">Based on aggregated data from 2,400+ stores using View3D over 18 months.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card reveal">
+        <div class="metric-val">+34%</div>
+        <div class="metric-label">average conversion rate increase</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-val">−22%</div>
+        <div class="metric-label">reduction in product returns</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-val">3.8×</div>
+        <div class="metric-label">longer time on product page</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-val">800ms</div>
+        <div class="metric-label">average model load time globally</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-header reveal" style="text-align:center">
+      <p class="eyebrow">Pricing</p>
+      <h2>Start free, scale when ready</h2>
+      <p class="section-sub" style="margin:0 auto">No credit card required to start. Cancel anytime.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">$0<span>/mo</span></div>
+        <div class="plan-period">Free forever</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span>Up to 3 3D models</li>
+          <li><span class="check">✓</span>1,000 viewer loads / month</li>
+          <li><span class="check">✓</span>Basic embed (no AR)</li>
+          <li><span class="check">✓</span>View3D watermark</li>
+          <li><span class="check">✓</span>Community support</li>
+        </ul>
+        <button class="plan-btn plan-btn-outline">Get started free</button>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="popular-badge">Most popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">$49<span>/mo</span></div>
+        <div class="plan-period">Billed monthly · save 20% yearly</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span>Unlimited 3D models</li>
+          <li><span class="check">✓</span>50,000 viewer loads / month</li>
+          <li><span class="check">✓</span>AR on all devices</li>
+          <li><span class="check">✓</span>No watermark</li>
+          <li><span class="check">✓</span>Analytics dashboard</li>
+          <li><span class="check">✓</span>Priority email support</li>
+        </ul>
+        <button class="plan-btn plan-btn-fill">Start Pro trial</button>
+      </div>
+      <div class="price-card reveal">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">$199<span>/mo</span></div>
+        <div class="plan-period">Billed monthly</div>
+        <ul class="plan-features">
+          <li><span class="check">✓</span>Everything in Pro</li>
+          <li><span class="check">✓</span>500,000 viewer loads / month</li>
+          <li><span class="check">✓</span>Custom domain embed</li>
+          <li><span class="check">✓</span>White-label viewer</li>
+          <li><span class="check">✓</span>Dedicated account manager</li>
+          <li><span class="check">✓</span>SLA guarantee</li>
+        </ul>
+        <button class="plan-btn plan-btn-outline">Contact sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background: var(--bg2)">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="eyebrow">Customers</p>
+      <h2>Stores that switched<br>don't look back</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"We added View3D to our shoe collection page on a Friday. By Monday our add-to-cart rate was up 41%. I thought it was a fluke — three months later it's still there."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(83,74,183,0.2);color:#AFA9EC">SR</div>
+          <div>
+            <div class="testi-name">Sofia Rahman</div>
+            <div class="testi-role">Co-founder, Stridewell Footwear</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"The embed took literally 90 seconds. I expected a week of dev work. Our return rate on furniture dropped from 18% to 11% because customers actually know what they're buying."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(29,158,117,0.2);color:#5DCAA5">MK</div>
+          <div>
+            <div class="testi-name">Marcus Kim</div>
+            <div class="testi-role">Head of E-commerce, NordHome</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Our jewelry clients kept asking for a way to 'feel' the product. View3D's AR feature is the closest thing to trying it on. Conversion on our top SKUs doubled."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(212,83,126,0.2);color:#ED93B1">AL</div>
+          <div>
+            <div class="testi-name">Amara Levi</div>
+            <div class="testi-role">CEO, Lumine Jewelry</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="eyebrow" style="text-align:center">Get started today</p>
+      <h2>Your first 3D model is<br>60 seconds away</h2>
+      <p class="section-sub">Free plan, no credit card, no developer required. Upload your first product image right now.</p>
+      <div class="cta-btns">
+        <button class="btn-cta" style="font-size:16px;padding:16px 36px">▶ &nbsp;Start for free</button>
+        <button class="btn-outline" style="font-size:16px;padding:16px 36px">Book a demo →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    View3D
+  </div>
+  <div class="footer-links">
+    <a href="#">Features</a>
+    <a href="#">Pricing</a>
+    <a href="#">Docs</a>
+    <a href="#">Blog</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+  <div class="footer-copy">© 2026 View3D Inc. All rights reserved.</div>
+</footer>
+
+<script>
+/* ─── 3D ENGINE ─── */
+function project3D(x,y,z,rx,ry){
+  const cX=Math.cos(rx),sX=Math.sin(rx),cY=Math.cos(ry),sY=Math.sin(ry);
+  const y2=y*cX-z*sX,z2=y*sX+z*cX;
+  const x3=x*cY+z2*sY,z3=-x*sY+z2*cY;
+  const f=4.2,sc=f/(f+z3+2.5);
+  return{sx:x3*sc,sy:y2*sc,z:z3};
+}
+
+function drawHeadphone(canvas,ry,scale,rx_){
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2,S=Math.min(W,H)*scale;
+  const rx=rx_||0.28;
+  function p(x,y,z){const pt=project3D(x,y,z,rx,ry);return{x:cx+pt.sx*S,y:cy+pt.sy*S,z:pt.z};}
+  const isLight=document.documentElement.classList.contains('light');
+  const lc=isLight?'rgba(83,74,183,0.75)':'rgba(127,119,221,0.9)';
+  const fc=isLight?'rgba(83,74,183,0.07)':'rgba(83,74,183,0.1)';
+  const verts=[[-1,-1,-0.5],[1,-1,-0.5],[1,1,-0.5],[-1,1,-0.5],[-1,-1,0.5],[1,-1,0.5],[1,1,0.5],[-1,1,0.5]];
+  const faceIdx=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]];
+  const vp=verts.map(v=>p(...v));
+  const fd=faceIdx.map(fi=>{const pts=fi.map(i=>vp[i]);return{pts,avgZ:pts.reduce((a,b)=>a+b.z,0)/pts.length};}).sort((a,b)=>a.avgZ-b.avgZ);
+  fd.forEach(({pts,avgZ})=>{
+    const al=Math.max(0.25,Math.min(1,0.45+avgZ*0.4));
+    ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);pts.slice(1).forEach(pt=>ctx.lineTo(pt.x,pt.y));ctx.closePath();
+    ctx.fillStyle=fc;ctx.fill();
+    ctx.strokeStyle=lc;ctx.lineWidth=1.3;ctx.globalAlpha=al;ctx.stroke();ctx.globalAlpha=1;
+  });
+  const lc2=p(-1,0,0),rc2=p(1,0,0),tref=p(-1,-0.5,-0.2);
+  const r=Math.hypot(tref.x-lc2.x,tref.y-lc2.y)*0.82;
+  ctx.strokeStyle=lc;ctx.lineWidth=1.1;ctx.globalAlpha=0.65;
+  ctx.beginPath();ctx.arc(lc2.x,lc2.y,r,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(rc2.x,rc2.y,r,0,Math.PI*2);ctx.stroke();
+  ctx.globalAlpha=1;
+  const ta=p(-0.88,-1,0),tb=p(0.88,-1,0),tm=p(0,-1.5,0);
+  ctx.beginPath();ctx.moveTo(ta.x,ta.y);ctx.quadraticCurveTo(tm.x,tm.y-10*scale,tb.x,tb.y);
+  ctx.strokeStyle=lc;ctx.lineWidth=2.2;ctx.globalAlpha=0.85;ctx.stroke();ctx.globalAlpha=1;
+}
+
+/* ─── HERO CANVAS ─── */
+let heroRY=0.6,heroDragging=false,heroLX=0,heroLY=0,heroRX=0.28;
+const heroCanvas=document.getElementById('heroCanvas');
+const heroWrap=document.getElementById('heroWrap');
+function resizeHero(){heroCanvas.width=heroWrap.clientWidth;heroCanvas.height=heroWrap.clientHeight;}
+resizeHero();
+window.addEventListener('resize',resizeHero);
+
+heroWrap.addEventListener('mousedown',e=>{heroDragging=true;heroLX=e.clientX;heroLY=e.clientY;});
+window.addEventListener('mousemove',e=>{if(!heroDragging)return;heroRY+=(e.clientX-heroLX)*0.013;heroRX+=(e.clientY-heroLY)*0.01;heroLX=e.clientX;heroLY=e.clientY;});
+window.addEventListener('mouseup',()=>heroDragging=false);
+heroWrap.addEventListener('touchstart',e=>{heroDragging=true;heroLX=e.touches[0].clientX;heroLY=e.touches[0].clientY;},{passive:true});
+window.addEventListener('touchmove',e=>{if(!heroDragging)return;heroRY+=(e.touches[0].clientX-heroLX)*0.013;heroRX+=(e.touches[0].clientY-heroLY)*0.01;heroLX=e.touches[0].clientX;heroLY=e.touches[0].clientY;},{passive:true});
+window.addEventListener('touchend',()=>heroDragging=false);
+
+/* ─── BUILD CANVAS ─── */
+let buildRY=0.4,buildDragging=false,buildLX=0;
+const buildCanvas=document.getElementById('buildCanvas');
+const buildWrap=document.getElementById('buildWrap');
+function resizeBuild(){buildCanvas.width=buildWrap.clientWidth;buildCanvas.height=buildWrap.clientHeight;}
+resizeBuild();
+
+buildWrap.addEventListener('mousedown',e=>{buildDragging=true;buildLX=e.clientX;});
+window.addEventListener('mousemove',e=>{if(!buildDragging)return;buildRY+=(e.clientX-buildLX)*0.015;buildLX=e.clientX;});
+window.addEventListener('mouseup',()=>buildDragging=false);
+
+/* ─── MINI CANVAS ─── */
+let miniRY=0.3;
+const miniCanvas=document.getElementById('miniCanvas');
+const miniWrap=document.getElementById('miniViewerWrap');
+function resizeMini(){miniCanvas.width=miniWrap.clientWidth;miniCanvas.height=miniWrap.clientHeight;}
+resizeMini();
+
+/* ─── MAIN ANIMATION LOOP ─── */
+let build3DVisible=false,mini3DVisible=false;
+function animLoop(){
+  if(!heroDragging) heroRY+=0.009;
+  resizeHero();
+  drawHeadphone(heroCanvas,heroRY,0.3,heroRX);
+  buildRY+=0.011;
+  if(build3DVisible){resizeBuild();drawHeadphone(buildCanvas,buildRY,0.32);}
+  miniRY+=0.009;
+  if(mini3DVisible){resizeMini();drawHeadphone(miniCanvas,miniRY,0.28);}
+  requestAnimationFrame(animLoop);
+}
+animLoop();
+
+/* ─── DEMO RUNNER ─── */
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+async function runFullDemo(){
+  const btn=document.getElementById('runBtn');
+  btn.disabled=true;
+  btn.textContent='⏳  Running…';
+
+  const dropZone=document.getElementById('dropZone');
+  const fileRow=document.getElementById('fileRow');
+  const progFill=document.getElementById('progFill');
+  const fileS=document.getElementById('fileS');
+  const buildPH=document.getElementById('buildPH');
+  const dragLabel=document.getElementById('dragLabel');
+  const codeDisplay=document.getElementById('codeDisplay');
+  const miniPage=document.getElementById('miniPage');
+
+  /* reset */
+  dropZone.style.display='flex';fileRow.style.display='none';
+  progFill.style.width='0';fileS.textContent='2.4 MB · Uploading…';
+  buildCanvas.classList.remove('show');build3DVisible=false;
+  buildPH.classList.remove('hide');buildPH.querySelector('span:last-child').textContent='Waiting for upload…';
+  dragLabel.classList.remove('show');
+  ['ps0','ps1','ps2','ps3'].forEach(id=>{const el=document.getElementById(id);el.className='ps';});
+  codeDisplay.classList.remove('ready');
+  miniPage.classList.remove('live');mini3DVisible=false;
+
+  /* STEP 1 — upload */
+  dropZone.classList.add('active');
+  await sleep(700);
+  dropZone.style.display='none';
+  fileRow.style.display='flex';
+  for(let i=0;i<=100;i+=3){
+    progFill.style.width=i+'%';
+    if(i<60) fileS.textContent='2.4 MB · Uploading '+i+'%';
+    else if(i<100) fileS.textContent='2.4 MB · Processing…';
+    else fileS.textContent='2.4 MB · Upload complete ✓';
+    await sleep(35);
+  }
+  dropZone.classList.remove('active');
+  await sleep(500);
+
+  /* STEP 2 — build */
+  buildPH.querySelector('span:last-child').textContent='Building your model…';
+  const bsteps=[['ps0',600],['ps1',750],['ps2',900],['ps3',550]];
+  for(const[id,dur]of bsteps){
+    const el=document.getElementById(id);
+    el.className='ps active';
+    await sleep(dur);
+    el.className='ps done';
+  }
+  buildCanvas.classList.add('show');
+  build3DVisible=true;
+  buildPH.classList.add('hide');
+  dragLabel.classList.add('show');
+  await sleep(900);
+
+  /* STEP 3 — code */
+  codeDisplay.classList.add('ready');
+  await sleep(600);
+  await doCopy();
+  await sleep(500);
+
+  /* STEP 4 — live site */
+  miniPage.classList.add('live');
+  mini3DVisible=true;
+
+  btn.disabled=false;
+  btn.textContent='↺  Replay demo';
+}
+
+async function doCopy(){
+  const btn=document.getElementById('copyBtn');
+  const hint=document.getElementById('copyHint');
+  btn.classList.add('copied');
+  btn.textContent='✓  Copied!';
+  hint.textContent='Paste it anywhere now';
+  await sleep(2000);
+  btn.classList.remove('copied');
+  btn.textContent='⎘  Copy code';
+  hint.textContent='One snippet, any platform';
+}
+
+/* ─── THEME TOGGLE ─── */
+function setTheme(mode){
+  const html=document.documentElement;
+  const optDark=document.getElementById('optDark');
+  const optLight=document.getElementById('optLight');
+  if(mode==='light'){
+    html.classList.add('light');
+    optLight.classList.add('active');
+    optDark.classList.remove('active');
+  } else {
+    html.classList.remove('light');
+    optDark.classList.add('active');
+    optLight.classList.remove('active');
+  }
+  localStorage.setItem('v3d-theme', mode);
+}
+
+(function initTheme(){
+  const saved = localStorage.getItem('v3d-theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const mode = saved || (prefersDark ? 'dark' : 'light');
+  setTheme(mode);
+})();
+
+/* ─── SCROLL REVEALS ─── */
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:0.12});
+reveals.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

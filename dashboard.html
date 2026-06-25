@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>3D Studio Pro - Upload</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#5c647a",
+                        "surface-tint": "#4d44e3",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "outline": "#777587",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#0f0069",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#3525cd",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed": "#e1e0ff",
+                        "tertiary-container": "#4b4dd8",
+                        "background": "#f7f9fb",
+                        "tertiary": "#3130c0",
+                        "outline-variant": "#c7c4d8",
+                        "on-background": "#191c1e",
+                        "on-tertiary-fixed": "#07006c",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "primary-container": "#4f46e5",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#565e74",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-primary-container": "#dad7ff",
+                        "on-surface-variant": "#464555",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#d9d8ff",
+                        "secondary-container": "#dae2fd",
+                        "primary-fixed": "#e2dfff",
+                        "surface-variant": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "sm": "8px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .ambient-shadow { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        .ambient-shadow-hover:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex bg-on-secondary-fixed dark:bg-on-secondary-fixed text-primary dark:text-primary-fixed h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/20 backdrop-blur-xl bg-opacity-90 shadow-sm flex-col p-4 z-50">
+<div class="mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-surface-lowest">3D Studio Pro</h1>
+<p class="font-label-sm text-label-sm text-secondary-fixed-dim/70 mt-xs">Enterprise Tier</p>
+</div>
+<div class="flex-1 space-y-sm">
+<a class="flex items-center gap-3 px-4 py-3 bg-white/10 text-white rounded-xl active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim/70 hover:text-white hover:bg-white/5 transition-colors duration-200 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="view_in_ar">view_in_ar</span>
+                My 3D Models
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim/70 hover:text-white hover:bg-white/5 transition-colors duration-200 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim/70 hover:text-white hover:bg-white/5 transition-colors duration-200 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto pt-4 border-t border-white/10">
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim/70 hover:text-white hover:bg-white/5 transition-colors duration-200 active:scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                Profile
+            </a>
+</div>
+</nav>
+<!-- TopAppBar & Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 h-screen overflow-y-auto bg-surface-container-lowest">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 text-primary dark:text-primary-fixed-dim fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-16 border-b border-outline-variant/30 backdrop-blur-md z-40 flex items-center justify-between px-8">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Model Management</h2>
+<div class="flex items-center gap-md">
+<!-- Search Bar -->
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/50 rounded-full font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all w-64 text-on-surface" placeholder="Search models..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-2 rounded-full hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer p-2 rounded-full hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-margin-mobile md:px-margin-desktop pb-2xl max-w-[1280px] mx-auto">
+<!-- Page Header -->
+<div class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Upload 3D Model</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">Upload your product models to generate embed codes and view them in AR.</p>
+</div>
+<!-- Upload Zone -->
+<div id="uploadZone" class="border-2 border-dashed border-primary/30 bg-primary/5 rounded-xl p-2xl flex flex-col items-center justify-center text-center transition-all duration-200 hover:bg-primary/10 hover:border-primary/50 cursor-pointer mb-2xl relative">
+<input type="file" id="fileInput" accept=".glb,.gltf,.obj" class="hidden">
+<div class="w-16 h-16 bg-surface-container-lowest rounded-full flex items-center justify-center mb-md shadow-sm">
+<span id="uploadIcon" class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h3 id="uploadTitle" class="font-headline-md text-headline-md text-on-surface mb-xs">Click or drag and drop your 3D file here</h3>
+<p id="uploadSub" class="font-body-sm text-body-sm text-on-surface-variant">Supported formats: .glb, .gltf, .obj. Maximum file size: 50MB.</p>
+<button id="browseBtn" class="mt-md px-6 py-2 bg-primary-container text-white rounded-lg font-label-md text-label-md hover:bg-primary transition-colors">
+                    Browse Files
+                </button>
+</div>
+<!-- Recent Models Section -->
+<div>
+<div class="flex items-center justify-between mb-lg border-b border-outline-variant/30 pb-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recent Models</h2>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#">View All</a>
+</div>
+<!-- Models Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden ambient-shadow ambient-shadow-hover transition-all duration-300 group cursor-pointer">
+<div class="aspect-square bg-surface-container relative">
+<!-- Placeholder for 3D model viewer/thumbnail -->
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist 3D rendering of a modern sneaker against a neutral light gray background. Studio lighting, soft shadows, high resolution, professional product photography style in a B2B SaaS context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkdaFqo_t5-352cFORzY_dOiBXBFYfAJk7PywH_DClnW8uDeXKMiap0fX42n_TV57P3uTo6qwW2uB29ctLm6hCtc2Oo8xLGMEetvZmnPlGOzj89Al2Ws7JRqbg1cttIJ5HcohbCmBA3ct6PZ-YIPCQxRSPjrzvABUJkPPW9olVe4bQ2o3ASo7_8G7Z_Pow5mTcISiTmbKq_ZkGi-8VMSw0iz_7Sihx2sHzzsOeFyfNBW6g8YkDA9XjOjylzjRrvrJP1MQ4nNre0AQN"/>
+<div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-sm rounded-md px-2 py-1 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-xs text-on-surface" data-icon="visibility">visibility</span>
+<span class="font-label-sm text-label-sm text-on-surface">Preview</span>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant/20">
+<div class="flex items-start justify-between mb-2">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface truncate pr-2" title="classic_sneaker.glb">classic_sneaker.glb</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">12.4 MB • Today, 10:42 AM</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-md hover:bg-surface-container">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="flex gap-2 mt-3">
+<span class="px-2 py-1 bg-tertiary-fixed/30 text-tertiary rounded font-label-sm text-[10px] uppercase tracking-wider">Processed</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded font-label-sm text-[10px] uppercase tracking-wider">.glb</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden ambient-shadow ambient-shadow-hover transition-all duration-300 group cursor-pointer">
+<div class="aspect-square bg-surface-container relative flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-80" data-alt="A clean, minimalist 3D rendering of a premium mechanical keyboard on a pristine white surface. Soft overhead studio lighting, sharp details, professional product design visualization aesthetic suitable for a high-end dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKavRErmqtfm9oeb3HRSfDuqEel9i_sO4_X0mXgj_lAsBJjCKHhi2bPWfwr1XLCgbZZ3J5uN-qspJZq0MKadI4EH6yIxJskOf9FrnOM4h7S9GsDdbmG9PFqB7zNby4o7DTsR_4K1K21qhK4Hc9BI8ctJ9ZiW0cAxRJkuSPdqUYpH17eK_x7OG387JXXDIAcV2CPEbuKVdX5TPfzdYErmwCielLkKY1R_WO98QbAJxd0BNm9jwk-LyaVI56XCQsAYLWJTEaCZsPiCUY"/>
+</div>
+<div class="p-4 border-t border-outline-variant/20">
+<div class="flex items-start justify-between mb-2">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface truncate pr-2" title="mech_keyboard_v2.gltf">mech_keyboard_v2.gltf</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">8.1 MB • Yesterday</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-md hover:bg-surface-container">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="flex gap-2 mt-3">
+<span class="px-2 py-1 bg-tertiary-fixed/30 text-tertiary rounded font-label-sm text-[10px] uppercase tracking-wider">Processed</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded font-label-sm text-[10px] uppercase tracking-wider">.gltf</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden ambient-shadow ambient-shadow-hover transition-all duration-300 group cursor-pointer">
+<div class="aspect-square bg-surface-container relative flex flex-col items-center justify-center">
+<!-- Simulating a processing state -->
+<span class="material-symbols-outlined text-primary/50 text-4xl mb-2 animate-pulse" data-icon="3d_rotation">3d_rotation</span>
+<span class="font-label-sm text-label-sm text-primary/70">Processing...</span>
+</div>
+<div class="p-4 border-t border-outline-variant/20">
+<div class="flex items-start justify-between mb-2">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface truncate pr-2 text-on-surface-variant/70" title="office_chair_ergonomic.obj">office_chair_ergo...</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">24.8 MB • Just now</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-md hover:bg-surface-container opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div class="flex gap-2 mt-3">
+<span class="px-2 py-1 bg-secondary-container text-secondary rounded font-label-sm text-[10px] uppercase tracking-wider animate-pulse">Processing</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded font-label-sm text-[10px] uppercase tracking-wider">.obj</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const browseBtn = document.getElementById('browseBtn');
+        const uploadTitle = document.getElementById('uploadTitle');
+        const uploadSub = document.getElementById('uploadSub');
+        const uploadIcon = document.getElementById('uploadIcon');
+
+        // Trigger file input when clicking zone or button
+        uploadZone.addEventListener('click', () => fileInput.click());
+        browseBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // prevent double click firing
+            fileInput.click();
+        });
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // Highlight drop zone
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            uploadZone.classList.add('border-primary', 'bg-primary/10');
+            uploadZone.classList.remove('border-primary/30', 'bg-primary/5');
+        }
+
+        function unhighlight(e) {
+            uploadZone.classList.remove('border-primary', 'bg-primary/10');
+            uploadZone.classList.add('border-primary/30', 'bg-primary/5');
+        }
+
+        // Handle dropped files
+        uploadZone.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        // Handle selected files
+        fileInput.addEventListener('change', function() {
+            handleFiles(this.files);
+        });
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                const file = files[0];
+                // Mock upload process
+                uploadTitle.textContent = 'Uploading...';
+                uploadSub.textContent = file.name + ' (' + (file.size / (1024 * 1024)).toFixed(2) + ' MB)';
+                uploadIcon.textContent = 'hourglass_empty';
+                uploadIcon.classList.add('animate-spin');
+                browseBtn.style.display = 'none';
+
+                setTimeout(() => {
+                    uploadTitle.textContent = 'Upload Complete!';
+                    uploadSub.textContent = file.name + ' has been processed successfully.';
+                    uploadIcon.textContent = 'check_circle';
+                    uploadIcon.classList.remove('animate-spin');
+                    uploadIcon.classList.remove('text-primary');
+                    uploadIcon.classList.add('text-[#1D9E75]'); // Success green
+                    uploadZone.classList.remove('border-primary/30', 'bg-primary/5', 'hover:border-primary/50', 'hover:bg-primary/10', 'cursor-pointer');
+                    uploadZone.classList.add('border-[#1D9E75]', 'bg-[#1D9E75]/10');
+                    
+                    setTimeout(() => {
+                        // Reset after showing success
+                        uploadTitle.textContent = 'Click or drag and drop your 3D file here';
+                        uploadSub.textContent = 'Supported formats: .glb, .gltf, .obj. Maximum file size: 50MB.';
+                        uploadIcon.textContent = 'cloud_upload';
+                        uploadIcon.classList.add('text-primary');
+                        uploadIcon.classList.remove('text-[#1D9E75]');
+                        browseBtn.style.display = 'block';
+                        uploadZone.classList.add('border-primary/30', 'bg-primary/5', 'hover:border-primary/50', 'hover:bg-primary/10', 'cursor-pointer');
+                        uploadZone.classList.remove('border-[#1D9E75]', 'bg-[#1D9E75]/10');
+                        fileInput.value = '';
+                    }, 3000);
+                }, 2000);
+            }
+        }
+    });
+</script>
+</body></html>
