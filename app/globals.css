@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+:root {
+  --purple: #534AB7;
+  --purple-light: #EEEDFE;
+  --purple-mid: #7F77DD;
+  --purple-dark: #3C3489;
+  --teal: #1D9E75;
+  --bg: #0E0C1A;
+  --bg2: #14112A;
+  --bg3: #1C1836;
+  --surface: #1E1B38;
+  --surface2: #252142;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #F0EEF9;
+  --text2: #9B96C4;
+  --text3: #5F5A8A;
+  --accent: #7F77DD;
+  --green: #1D9E75;
+  --nav-bg: rgba(14,12,26,0.82);
+  --hero-glow1: rgba(83,74,183,0.18);
+  --hero-glow2c: rgba(29,158,117,0.10);
+}
+
+.light-theme {
+  --bg: #F5F4FC;
+  --bg2: #ECEAF8;
+  --bg3: #E2E0F4;
+  --surface: #FFFFFF;
+  --surface2: #F0EEF9;
+  --border: rgba(83,74,183,0.10);
+  --border2: rgba(83,74,183,0.18);
+  --text: #1A1730;
+  --text2: #4E4A72;
+  --text3: #9B96C4;
+  --accent: #534AB7;
+  --nav-bg: rgba(245,244,252,0.88);
+  --hero-glow1: rgba(83,74,183,0.12);
+  --hero-glow2c: rgba(29,158,117,0.08);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ambient-shadow { box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+.ambient-shadow-hover:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+.input-focus-ring:focus-within {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  border-color: #4f46e5;
+}
